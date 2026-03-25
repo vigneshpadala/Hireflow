@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Recruiter Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Recruiter Dashboard</h2>
+
+    {% for c in candidates %}
+        <div class="card">
+            <p><b>Name:</b> {{ c.user.username }}</p>
+            <p><b>Email:</b> {{ c.user.email }}</p>
+            <p><b>Skills:</b> {{ c.skills }}</p>
+
+            <a href="/candidate/{{ c.id }}/">View Profile</a>
+        </div>
+    {% empty %}
+        <p>No candidates available.</p>
+    {% endfor %}
+
+    <a href="/logout/">Logout</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Candidate Profile</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 60%;
+            margin: 50px auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 16px;
+            margin: 8px 0;
+            color: #555;
+        }
+
+        b {
+            color: #2c3e50;
+        }
+
+        h3 {
+            margin-top: 20px;
+            color: #34495e;
+            border-bottom: 2px solid #3498db;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .summary {
+            background: #eef6ff;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>{{ candidate.user.username }}</h2>
+
+    <p><b>Email:</b> {{ candidate.user.email }}</p>
+    <p><b>Skills:</b> {{ candidate.skills }}</p>
+    <p><b>Experience:</b> {{ candidate.experience }}</p>
+    <p><b>Projects:</b> {{ candidate.projects }}</p>
+
+    <h3>AI Summary</h3>
+    <div class="summary">
+        <p>{{ candidate.summary }}</p>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HireFlow AI</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="home-container">
+
+    <div class="home-box">
+        <h1>HireFlow AI</h1>
+        <p class="sub-text">
+            Build smart profiles with AI and get hired faster
+        </p>
+
+        <div class="button-group">
+            <a href="/login/?next=/create/">
+                <button class="primary-btn">Build Your Profile</button>
+            </a>
+
+            <a href="/login/?next=/dashboard/">
+                <button class="secondary-btn">Recruiter Dashboard</button>
+            </a>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

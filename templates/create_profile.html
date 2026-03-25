@@ -1,0 +1,153 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Profile Builder - HireFlow AI</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+        }
+
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .auth-box {
+            width: 100%;
+            max-width: 600px;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: left;
+        }
+
+        h2 {
+            margin-bottom: 5px;
+            color: #222;
+        }
+
+        .sub-text {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #4facfe;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #3b8eea;
+        }
+
+        .logout {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .logout a {
+            text-decoration: none;
+            color: #4facfe;
+        }
+
+        .form-control {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+    </style>
+</head>
+
+<body>
+
+<div class="auth-container">
+
+    <div class="auth-box">
+        <h1>{{ candidate.user.username }}</h1>
+        <h2>AI Profile Builder</h2>
+        <p class="sub-text">Let AI structure your profile intelligently</p>
+
+        <form method="post">
+            {% csrf_token %}
+
+
+            <div class="input-group">
+                <label>Name</label>
+                {{ form.name }}
+            </div>
+
+            <div class="input-group">
+                <label>Email</label>
+                {{ form.email }}
+            </div>
+
+            <div class="input-group">
+                <label>Skills</label>
+                {{ form.skills }}
+            </div>
+
+            <div class="input-group">
+                <label>Experience</label>
+                {{ form.experience }}
+            </div>
+
+            <div class="input-group">
+                <label>Projects</label>
+                {{ form.projects }}
+            </div>
+
+            <button type="submit">Save Profile</button>
+        </form>
+
+        <div class="logout">
+            <a href="/logout/">Logout</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
